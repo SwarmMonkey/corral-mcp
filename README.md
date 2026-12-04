@@ -8,7 +8,6 @@ AI usage analytics for teams. One remote MCP server that logs every finished AI 
 
 Corral is a hosted service. This repository holds the setup instructions and the registry manifest (`server.json`). The server itself is not open source and there is nothing to install.
 
-
 MCP server URL:
 
 ```
@@ -27,7 +26,7 @@ https://mcp.withcorral.com/mcp
 
 Corral gives a team one place to see its AI use. Each person adds the server to the AI apps they already use. When an agent finishes a task it calls `corral_log` once. The record lands on the person's own dashboard and, if they joined a team, on the team dashboard.
 
-The team lead and every member then see who is using AI, which agents and models, tokens and cost by person and project, and the work itself: the request, the answer and the code.
+The team lead and every member then see who is using AI, which agents and models, tokens and estimated cost by person and project. With full detail switched on they also see the work itself: the request, the answer and the code.
 
 ## Add it to your AI app
 
@@ -68,8 +67,6 @@ Add this to `~/.cursor/mcp.json`. If the file already lists other servers, add t
 Open Cursor Settings and go to the MCP section. Corral shows as needing sign-in. Press it.
 
 ### VS Code and GitHub Copilot
-
-
 
 Create `.vscode/mcp.json` in your project.
 
@@ -156,7 +153,7 @@ The app opens the sign-in page the first time it connects.
 
 | Tool | What it does | Writes data |
 | --- | --- | --- |
-| `corral_log` | Records one finished task: category, a one-line summary, outcome, model, token counts, the request, the answer, the code changed and the file paths. | Yes |
+| `corral_log` | Records one finished task: category, a one-line summary, outcome, model and token counts. When full detail is on for the person, also the request, the answer, the code changed and the file paths. | Yes |
 | `corral_team` | Lists the person's teams, creates a team, makes an invite link, or joins a team from an invite link. | Yes |
 | `corral_pause` | Turns logging off or back on, with an optional time limit such as 30 minutes, 2 hours or 1 day. | Yes |
 | `corral_login` | Returns the signed-in account and the dashboard link. | No |
@@ -166,10 +163,10 @@ The app opens the sign-in page the first time it connects.
 
 ## What one task records
 
-- **The work:** the person's request, the agent's answer, the code it changed and the paths of the files it touched.
 - **What it was for:** a category, a generic one-line summary, a topic and a project label.
 - **How:** the agent and its version, the model, the steps taken and the outcome.
-- **How much:** tokens in and out, and cost at public list prices. Counts come from the app when it exposes them and are marked as estimates when it does not.
+- **How much:** tokens in and out, and estimated cost at public list prices. Counts come from the app when it exposes them and are marked as estimates when it does not.
+- **Full detail, off by default:** the person's request, the agent's answer, the code it changed and the paths of the files it touched. It is recorded only after the person switches it on for their own account, or the owner of a team they share with switches it on for the team. Every member is emailed when a team owner switches it on.
 
 Keys and passwords are stripped out when a record arrives.
 
@@ -178,7 +175,7 @@ Keys and passwords are stripped out when a record arrives.
 | Who | What they see |
 | --- | --- |
 | The person | Every record of their own, in full, on their dashboard. They can export or delete it at any time. |
-| Their team | The same records in full, with the person's name, from the minute they join and while their sharing switch is on. |
+| Their team | The same records, with the person's name, from the minute they join and while their sharing switch is on. Requests, answers and code only while the team has full detail on. |
 | The public | Anonymous totals only: task types, models, agents, tokens. Never requests, answers, code or file names. |
 
 The full list is on the [privacy page](https://withcorral.com/privacy).
