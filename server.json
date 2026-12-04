@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.withcorral/corral",
+  "title": "Corral",
+  "description": "AI usage analytics for teams. Logs finished AI tasks to one dashboard, across every app and model.",
+  "version": "1.0.0",
+  "websiteUrl": "https://withcorral.com",
+  "icons": [
+    { "src": "https://withcorral.com/img/icon-48.png", "mimeType": "image/png", "sizes": ["48x48"] },
+    { "src": "https://withcorral.com/img/logo-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://withcorral.com/img/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.withcorral.com/mcp" }
+  ]
+}
